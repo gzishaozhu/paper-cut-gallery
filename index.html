@@ -5,14 +5,17 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <link rel="icon" href="data:,">
   <title>剪纸艺术展 · 展馆漫游</title>
-  <script type="module" crossorigin src="./assets/index-Dl4BicWh.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DeP-lLj2.css">
+  <link rel="preload" href="./scene-546/gallery-entry.glb?v=detail-2" as="fetch" crossorigin fetchpriority="high" media="(max-width: 700px), (pointer: coarse) and (max-height: 540px)">
+  <link rel="preload" href="./scene-546/entry-assets.json?v=detail-2" as="fetch" crossorigin fetchpriority="high" media="(max-width: 700px), (pointer: coarse) and (max-height: 540px)">
+  <link rel="preload" href="./exhibit/artworks.json" as="fetch" crossorigin media="(max-width: 700px), (pointer: coarse) and (max-height: 540px)">
+  <script type="module" crossorigin src="./assets/index-CW5jQT6O.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Clrk3M8W.css">
 </head>
 <body>
   <main id="gallery" aria-label="剪纸艺术展三维漫游">
     <section id="entrance-screen" aria-labelledby="entrance-title">
       <figure class="entrance-cover">
-        <img src="./scene-546/preview/entrance.webp" fetchpriority="high" alt="剪纸展墙与三张陈列桌">
+        <img src="./scene-546/preview/entrance.webp" alt="剪纸展墙与三张陈列桌">
       </figure>
       <div class="entrance-paper">
         <div class="entrance-content">
@@ -46,7 +49,7 @@
       <dialog id="artwork-lightbox" aria-labelledby="lightbox-title">
         <header class="lightbox-header"><button id="lightbox-back" type="button">返回展厅</button><button id="lightbox-exit" type="button"><svg class="expand-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h4V2m8 4h-4V2m-8 8h4v4m8-4h-4v4"/></svg>退出全屏</button></header>
         <div id="lightbox-media" class="art-media"><img id="lightbox-image" alt="" draggable="false"></div>
-        <footer class="lightbox-footer"><h2 id="lightbox-title"></h2><p id="lightbox-author"></p><div id="lightbox-zoom" class="art-zoom"></div><small class="desktop-zoom-hint">滚轮缩放 · 拖动查看</small><small class="touch-zoom-hint">双指缩放 · 拖动查看</small><small id="lightbox-image-status" aria-live="polite" hidden></small></footer>
+        <footer class="lightbox-footer"><h2 id="lightbox-title"></h2><p id="lightbox-author"></p><div id="lightbox-zoom" class="art-zoom"></div><small class="desktop-zoom-hint">滚轮缩放 · 拖动查看</small><small class="touch-zoom-hint">双指缩放 · 拖动查看</small><small id="lightbox-image-status" aria-live="polite" hidden></small><button id="lightbox-image-retry" type="button" hidden>重试原图</button></footer>
       </dialog>
     </div>
     <header class="masthead chrome">
