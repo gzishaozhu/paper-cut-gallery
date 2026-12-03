@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <link rel="icon" href="data:,">
+  <title>剪纸艺术展 · 展馆漫游</title>
+  <script type="module" crossorigin src="./assets/index-BSW19QE2.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DCSKkxhG.css">
+</head>
+<body>
+  <main id="gallery" aria-label="剪纸艺术展三维漫游">
+    <div id="viewport" aria-label="三维展厅。拖动环视，方向键行走"><img id="blender-image" alt="当前视角的 Blender 原画" hidden></div>
+    <header class="masthead chrome">
+      <div><h1>剪纸艺术展</h1><p>第 546 轮 · 展馆漫游</p></div>
+      <button hidden id="blender-preview" type="button" aria-pressed="false" disabled>Blender 原画</button>
+      <button id="home" type="button" disabled>返回入口 <kbd>R</kbd></button>
+    </header>
+    <p id="status" role="status">正在载入展厅…</p>
+    <div id="crosshair" aria-hidden="true" hidden></div>
+    <nav class="controls chrome" aria-label="展馆机位和操作">
+      <div class="views" id="views" aria-label="选择机位"></div>
+      <div id="operation">
+        <span class="keyboard-help"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> 或方向键行走 · 拖动环视</span>
+        <button id="lock" type="button" disabled>鼠标环视</button>
+      </div>
+    </nav>
+    <div id="touch" class="chrome" aria-label="触屏行走">
+      <button data-key="KeyW" aria-label="前进">前</button>
+      <button data-key="KeyA" aria-label="左移">左</button>
+      <button data-key="KeyS" aria-label="后退">后</button>
+      <button data-key="KeyD" aria-label="右移">右</button>
+    </div>
+  </main>
+</body>
+</html>
+
+
