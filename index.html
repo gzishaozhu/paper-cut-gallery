@@ -4,15 +4,34 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <link rel="icon" href="data:,">
-  <title>剪纸艺术展 · 展馆漫游</title>
-  <script type="module" crossorigin src="./assets/index-BhKyx1gB.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CTbXKpPy.css">
+  <title>剪纸艺术展 · 展馆漫游</title>
+  <script type="module" crossorigin src="./assets/index-CJ7Bpn-A.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B6n6hAXq.css">
 </head>
 <body>
   <main id="gallery" aria-label="剪纸艺术展三维漫游">
+    <section id="entrance-screen" aria-labelledby="entrance-title">
+      <figure class="entrance-cover">
+        <img src="./scene-546/preview/entrance.webp" fetchpriority="high" alt="剪纸展墙与三张陈列桌">
+      </figure>
+      <div class="entrance-paper">
+        <div class="entrance-content">
+          <p class="entrance-kicker">线上展厅</p>
+          <h1 id="entrance-title">剪纸艺术展</h1>
+          <div class="entrance-loading">
+            <p id="entrance-message" role="status">正在准备展厅</p>
+            <progress id="entrance-progress" aria-label="展厅加载进度" max="1"></progress>
+            <button id="entrance-retry" type="button" hidden>重新加载</button>
+          </div>
+          <noscript>请启用 JavaScript 后打开三维展厅。</noscript>
+        </div>
+      </div>
+    </section>
     <div id="viewport" aria-label="三维展厅。拖动环视，方向键行走"><img id="blender-image" alt="当前视角的 Blender 原画" hidden></div>
     <div id="artwork-ui" hidden>
-      <button class="catalog-toggle" id="catalog-toggle" type="button" aria-label="打开作品目录" aria-controls="artwork-catalog" aria-expanded="false" title="打开作品目录"></button>
+      <div class="mobile-title" aria-hidden="true">剪纸艺术展</div>
+      <button class="catalog-toggle" id="catalog-toggle" type="button" aria-label="打开作品目录" aria-controls="artwork-catalog" aria-expanded="false" title="打开作品目录"><span>作品</span></button>
+      <button id="catalog-scrim" type="button" tabindex="-1" aria-label="关闭作品目录" hidden></button>
       <aside id="artwork-catalog" aria-label="作品检索" hidden>
         <div class="catalog-heading"><h2>作品检索</h2><button id="catalog-close" type="button" aria-label="收起作品目录" title="收起作品目录"></button></div>
         <label class="catalog-search"><span aria-hidden="true"></span><input id="artwork-search" type="search" aria-label="搜索作品或作者" placeholder="搜索作品或作者" autocomplete="off"></label>
@@ -21,13 +40,13 @@
       <div id="artwork-tags" aria-label="展墙作品"></div>
       <section id="artwork-inspector" aria-label="作品细节" hidden>
         <header class="inspector-header"><h2>作品细节</h2><button id="artwork-fullscreen" type="button"><svg class="expand-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2H2v4m8-4h4v4M2 10v4h4m4 0h4v-4"/></svg>全屏</button><button id="inspector-close" type="button" aria-label="关闭作品细节"></button></header>
-        <div id="inspector-media" class="art-media"><img id="inspector-image" alt="" draggable="false"></div>
+        <div id="inspector-media" class="art-media"><img id="inspector-image" alt="" draggable="false"><span id="inspector-message" aria-live="polite"></span></div>
         <footer class="inspector-footer"><div class="inspector-text"><span id="inspector-caption" aria-live="polite"></span><span id="inspector-author"></span></div><div class="art-zoom" id="inspector-zoom"></div></footer>
       </section>
       <dialog id="artwork-lightbox" aria-labelledby="lightbox-title">
         <header class="lightbox-header"><button id="lightbox-back" type="button">返回展厅</button><button id="lightbox-exit" type="button"><svg class="expand-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h4V2m8 4h-4V2m-8 8h4v4m8-4h-4v4"/></svg>退出全屏</button></header>
         <div id="lightbox-media" class="art-media"><img id="lightbox-image" alt="" draggable="false"></div>
-        <footer class="lightbox-footer"><h2 id="lightbox-title"></h2><p id="lightbox-author"></p><div id="lightbox-zoom" class="art-zoom"></div><small>滚轮缩放 · 拖动查看</small></footer>
+        <footer class="lightbox-footer"><h2 id="lightbox-title"></h2><p id="lightbox-author"></p><div id="lightbox-zoom" class="art-zoom"></div><small class="desktop-zoom-hint">滚轮缩放 · 拖动查看</small><small class="touch-zoom-hint">双指缩放 · 拖动查看</small><small id="lightbox-image-status" aria-live="polite" hidden></small></footer>
       </dialog>
     </div>
     <header class="masthead chrome">
@@ -35,7 +54,7 @@
       <button id="blender-preview" type="button" aria-pressed="false" disabled>Blender 原画</button>
       <button id="home" type="button" disabled>返回入口 <kbd>R</kbd></button>
     </header>
-    <p id="status" role="status">正在载入展厅…</p>
+    <p id="status" role="status" hidden></p>
     <div id="crosshair" aria-hidden="true" hidden></div>
     <nav class="controls chrome" aria-label="展馆机位和操作">
       <div class="views" id="views" aria-label="选择机位"></div>
